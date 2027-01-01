@@ -36,7 +36,10 @@ const Hero = () => {
                 View Projects
               </a>
 
-              <a className="border border-line-border rounded-lg bg-card-bg text-main-text px-6 py-3 cursor-pointer">
+              <a
+              href="/Himanshu_Mawari_Resume.pdf"
+              download="Himanshu_Mawari_Resume.pdf" 
+              className="border border-line-border rounded-lg bg-card-bg text-main-text px-6 py-3 cursor-pointer">
                 Resume
               </a>
             </div>

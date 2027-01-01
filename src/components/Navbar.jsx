@@ -65,7 +65,8 @@ const Navbar = () => {
             </li>
             <li className="ml-2">
               <a
-                href="/resume.pdf"
+                href="/Himanshu_Mawari_Resume.pdf"
+                download="Himanshu_Mawari_Resume.pdf"
                 target="_blank"
                 rel="noreferrer"
                 className="text-sm px-4 py-2 font-semibold text-main-text border border-line-border bg-card-bg rounded-xl transition-colors hover:bg-main-bg"
