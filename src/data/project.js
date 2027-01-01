@@ -13,8 +13,10 @@ export const projects = [
     stack: ["React", "Node.js", "Express", "MongoDB", "Socket.IO"],
     liveUrl: "https://devtinder-himanshu.vercel.app",
     githubUrl: "https://github.com/himanshu-mawari/devtinder-frontend",
-    demoEmail: "demo@devtinder.com",
-    demoPassword: "Demo1234",
+    demo: {
+      username: "demo_dev",
+      password: "DevDemo#2027",
+    },
   },
 
   {

@@ -1,6 +1,29 @@
 import { projects } from "../data/project";
+import { useRef, useState, useEffect } from "react";
 
 const Project = () => {
+  const [copiedId, setCopiedId] = useState(null);
+  const timeoutRef = useRef(null);
+
+  const copyDemoCredentials = async (projectId, demo) => {
+    if (!demo || !navigator.clipboard?.writeText) return;
+    const text = `Username: ${demo.username}\nPassword: ${demo.password}`;
+
+    try {
+      await navigator.clipboard.writeText(text);
+      setCopiedId(projectId);
+      if (timeoutRef.current) window.clearTimeout(timeoutRef.current);
+      timeoutRef.current = window.setTimeout(() => setCopiedId(null), 1500);
+    } catch {
+      setCopiedId(null);
+    }
+  };
+
+  useEffect(() => {
+    return () => {
+      if (timeoutRef.current) window.clearTimeout(timeoutRef.current);
+    };
+  }, []);
   return (
     <section id="projects" className="reveal py-16 lg:py-20">
       <div className="max-w-6xl mx-auto px-6 pb-16 lg:pb-20 border-b border-line-border">
@@ -97,6 +120,31 @@ const Project = () => {
                       GitHub
                     </a>
                   </div>
+
+                  {project.demo && (
+                    <div className="mt-3 flex flex-wrap items-center gap-2 text-xs text-slate-600">
+                      <span className="font-medium text-slate-500">
+                        Demo login:
+                      </span>
+                      <span className="inline-flex items-center gap-1 rounded-md border border-slate-200 bg-slate-50 px-2.5 py-1 font-mono text-slate-700">
+                        <span className="font-sans text-slate-400">user:</span>
+                        {project.demo.username}
+                      </span>
+                      <span className="inline-flex items-center gap-1 rounded-md border border-slate-200 bg-slate-50 px-2.5 py-1 font-mono text-slate-700">
+                        <span className="font-sans text-slate-400">pass:</span>
+                        {project.demo.password}
+                      </span>
+                      <button
+                        type="button"
+                        onClick={() =>
+                          copyDemoCredentials(project.id || index, project.demo)
+                        }
+                        className="rounded-md px-2 py-1 font-medium text-indigo-600 transition hover:bg-indigo-50"
+                      >
+                        {copiedId === (project.id || index) ? "Copied" : "Copy"}
+                      </button>
+                    </div>
+                  )}
                 </div>
               </div>
             );
